@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: AI + Tokenization for Rural Banks & ECs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #f5f9fc;
+        }
+        
+        /* Navigation Panel - 1/5 of screen */
+        .nav-panel {
+            width: 20%;
+            background: linear-gradient(180deg, #1a3a5f 0%, #2c5282 100%);
+            color: white;
+            padding: 20px 0;
+            overflow-y: auto;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+        
+        .nav-toggle {
+            display: none;
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #2c5282;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px;
+            cursor: pointer;
+            z-index: 100;
+        }
+        
+        .module-title {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
+        }
+        
+        .module-title h1 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+        
+        .module-title .lead {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+        
+        .module-title .time {
+            font-size: 0.85rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .theme-box {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            margin: 0 20px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .nav-outline {
+            padding: 0 20px;
+        }
+        
+        .nav-item {
+            margin-bottom: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .nav-link {
+            display: block;
+            padding: 12px 15px;
+            color: white;
+            text-decoration: none;
+            background-color: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding-left: 20px;
+            border-left: 4px solid #4fd1c7;
+        }
+        
+        .nav-link i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .deliverables {
+            background-color: rgba(76, 209, 199, 0.2);
+            padding: 15px;
+            margin: 30px 20px 20px;
+            border-radius: 8px;
+            border-left: 4px solid #4fd1c7;
+        }
+        
+        .deliverables h3 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .deliverables ul {
+            padding-left: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .deliverables li {
+            margin-bottom: 8px;
+        }
+        
+        /* Content Panel - 4/5 of screen */
+        .content-panel {
+            width: 80%;
+            padding: 30px;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .section-header h2 {
+            color: #2c5282;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .section-header p {
+            color: #4a5568;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .content-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .content-box {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid #2c5282;
+        }
+        
+        .content-box h3 {
+            color: #2c5282;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .content-box ul {
+            padding-left: 20px;
+        }
+        
+        .content-box li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        /* Diagram Styles */
+        .diagram-container {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .diagram-title {
+            text-align: center;
+            color: #2c5282;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+        
+        .diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .diagram-item {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #4fd1c7 0%, #2c5282 100%);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .diagram-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .diagram-item i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .diagram-item span {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .diagram-connector {
+            width: 40px;
+            height: 3px;
+            background-color: #cbd5e0;
+        }
+        
+        .diagram-horizontal {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        /* Popup Explanation */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .popup-content {
+            background-color: white;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 10px;
+            padding: 30px;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #4a5568;
+        }
+        
+        .popup-title {
+            color: #2c5282;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .popup-body {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        .popup-body ul {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        
+        /* Use-case Map */
+        .use-case-map {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .use-case-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #4fd1c7;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .use-case-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .use-case-card h4 {
+            color: #2c5282;
+            margin-bottom: 10px;
+        }
+        
+        .use-case-card p {
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+        
+        /* Risk Checklist */
+        .risk-checklist {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .risk-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .risk-icon {
+            background-color: #fed7d7;
+            color: #c53030;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .risk-details h4 {
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        
+        .risk-details p {
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-panel {
+                position: absolute;
+                left: -100%;
+                width: 100%;
+                transition: left 0.3s;
+            }
+            
+            .nav-panel.active {
+                left: 0;
+            }
+            
+            .content-panel {
+                width: 100%;
+            }
+            
+            .nav-toggle {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content-row {
+                flex-direction: column;
+            }
+            
+            .content-box {
+                min-width: 100%;
+            }
+            
+            .diagram-item {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .diagram-item i {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Toggle for Mobile -->
+    <button class="nav-toggle" id="navToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Navigation Panel (1/5 left portion) -->
+    <div class="nav-panel" id="navPanel">
+        <div class="module-title">
+            <h1>MODULE 2 (2 Hours)</h1>
+            <div class="lead">AI + Tokenization for Rural Banks and Electric Cooperatives</div>
+            <div class="lead"><i class="fas fa-user"></i> Lead: Concon Quisaot (Former BOA Commissioner / Mapúa Institute Dean)</div>
+            <div class="time"><i class="far fa-clock"></i> 14:00–16:00</div>
+        </div>
+        
+        <div class="theme-box">
+            <strong>Theme:</strong> Reducing cost, increasing trust, improving compliance through digital rails
+        </div>
+        
+        <div class="nav-outline">
+            <div class="nav-item">
+                <a href="#intro" class="nav-link active" data-target="intro">
+                    <i class="fas fa-play-circle"></i> Introduction
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#practical-ai" class="nav-link" data-target="practical-ai">
+                    <i class="fas fa-robot"></i> Practical AI in Regulated Finance
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#tokenization" class="nav-link" data-target="tokenization">
+                    <i class="fas fa-coins"></i> Tokenization Made Simple
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#use-cases" class="nav-link" data-target="use-cases">
+                    <i class="fas fa-lightbulb"></i> Use-Cases for Rural Banks + ECs
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#risk-frame" class="nav-link" data-target="risk-frame">
+                    <i class="fas fa-shield-alt"></i> Risk Framework
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#deliverables" class="nav-link" data-target="deliverables">
+                    <i class="fas fa-tasks"></i> Module Deliverables
+                </a>
+            </div>
+        </div>
+        
+        <div class="deliverables">
+            <h3>Deliverables from Module 2:</h3>
+            <ul>
+                <li>Use-case map (Bank + EC)</li>
+                <li>Risk/control checklist</li>
+                <li>"First Pilot" Implementation Guide</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Content Panel (4/5 right portion) -->
+    <div class="content-panel" id="contentPanel">
+        <!-- Introduction Section -->
+        <div class="section active" id="intro">
+            <div class="section-header">
+                <h2>AI + Tokenization for Rural Financial Institutions</h2>
+                <p>This module explores how Artificial Intelligence and Tokenization can transform operations for Rural Banks and Electric Cooperatives by reducing costs, increasing trust, and improving compliance through digital infrastructure.</p>
+            </div>
+            
+            <div class="content-row">
+                <div class="content-box">
+                    <h3><i class="fas fa-bullseye"></i> Module Objectives</h3>
+                    <ul>
+                        <li>Understand practical AI applications in regulated financial environments</li>
+                        <li>Demystify tokenization - what it is and what it is not</li>
+                        <li>Identify specific use-cases for rural banks and electric cooperatives</li>
+                        <li>Develop a risk framework for implementation</li>
+                        <li>Create actionable deliverables for pilot projects</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h3><i class="fas fa-chart-line"></i> Expected Outcomes</h3>
+                    <ul>
+                        <li>30% reduction in reconciliation time through automated processes</li>
+                        <li>Enhanced audit trails with immutable blockchain records</li>
+                        <li>Improved customer/member service through AI-powered support</li>
+                        <li>Streamlined compliance monitoring and reporting</li>
+                        <li>Framework for secure, scalable digital transformation</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="diagram-container">
+                <div class="diagram-title">Digital Transformation Pathway</div>
+                <div class="diagram-horizontal">
+                    <div class="diagram-item" data-popup="legacy">
+                        <i class="fas fa-university"></i>
+                        <span>Legacy Systems</span>
+                    </div>
+                    <div class="diagram-connector"></div>
+                    <div class="diagram-item" data-popup="digitization">
+                        <i class="fas fa-digital-tachograph"></i>
+                        <span>Digitization</span>
+                    </div>
+                    <div class="diagram-connector"></div>
+                    <div class="diagram-item" data-popup="automation">
+                        <i class="fas fa-cogs"></i>
+                        <span>Automation</span>
+                    </div>
+                    <div class="diagram-connector"></div>
+                    <div class="diagram-item" data-popup="ai-integration">
+                        <i class="fas fa-brain"></i>
+                        <span>AI Integration</span>
+                    </div>
+                    <div class="diagram-connector"></div>
+                    <div class="diagram-item" data-popup="tokenization">
+                        <i class="fas fa-link"></i>
+                        <span>Tokenization</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Practical AI Section -->
+        <div class="section" id="practical-ai">
+            <div class="section-header">
+                <h2>Practical AI in Regulated Finance</h2>
+                <p>AI applications that deliver immediate value while maintaining regulatory compliance in financial operations.</p>
+            </div>
+            
+            <div class="content-row">
+                <div class="content-box">
+                    <h3><i class="fas fa-hand-holding-usd"></i> Credit Support</h3>
+                    <ul>
+                        <li>Alternative credit scoring using non-traditional data sources</li>
+                        <li>Predictive analytics for loan default prevention</li>
+                        <li>Automated document verification and analysis</li>
+                        <li>Personalized loan product recommendations</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h3><i class="fas fa-file-invoice-dollar"></i> Collections & Reconciliation</h3>
+                    <ul>
+                        <li>Intelligent payment matching and exception handling</li>
+                        <li>Predictive cash flow forecasting</li>
+                        <li>Automated dispute resolution systems</li>
+                        <li>Smart contract-based payment scheduling</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content-row">
+                <div class="content-box">
+                    <h3><i class="fas fa-user-check"></i> KYC & Customer Support</h3>
+                    <ul>
+                        <li>Biometric authentication and identity verification</li>
+                        <li>AI-powered chatbots for customer inquiries</li>
+                        <li>Behavioral analysis for fraud detection</li>
+                        <li>Automated regulatory reporting</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Exception Handling</h3>
+                    <ul>
+                        <li>Anomaly detection in transactions</li>
+                        <li>Automated alert prioritization</li>
+                        <li>Root cause analysis for operational issues</li>
+                        <li>Self-learning systems that improve over time</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="diagram-container">
+                <div class="diagram-title">AI Implementation Framework</div>
+                <div class="diagram">
+                    <div class="diagram-item" data-popup="data-layer">
+                        <i class="fas fa-database"></i>
+                        <span>Data Layer</span>
+                    </div>
+                    <div class="diagram-item" data-popup="ai-models">
+                        <i class="fas fa-cube"></i>
+                        <span>AI Models</span>
+                    </div>
+                    <div class="diagram-item" data-popup="integration">
+                        <i class="fas fa-plug"></i>
+                        <span>Integration</span>
+                    </div>
+                    <div class="diagram-item" data-popup="compliance">
+                        <i class="fas fa-gavel"></i>
+                        <span>Compliance</span>
+                    </div>
+                    <div class="diagram-item" data-popup="user-interface">
+                        <i class="fas fa-desktop"></i>
+                        <span>User Interface</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tokenization Section -->
+        <div class="section" id="tokenization">
+            <div class="section-header">
+                <h2>Tokenization Made Simple</h2>
+                <p>Understanding what tokenization is (and isn't) for rural financial institutions.</p>
+            </div>
+            
+            <div class="content-row">
+                <div class="content-box">
+                    <h3><i class="fas fa-check-circle"></i> What Tokenization IS</h3>
+                    <ul>
+                        <li><strong>Digital representation</strong> of real-world assets on a blockchain</li>
+                        <li><strong>Programmable assets</strong> with embedded rules and conditions</li>
+                        <li><strong>Fractional ownership</strong> enabling micro-investments</li>
+                        <li><strong>Immutable audit trail</strong> of all transactions</li>
+                        <li><strong>Interoperable assets</strong> across systems and platforms</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h3><i class="fas fa-times-circle"></i> What Tokenization is NOT</h3>
+                    <ul>
+                        <li><strong>Not cryptocurrency speculation</strong> - it's asset representation</li>
+                        <li><strong>Not replacing fiat currency</strong> - it's complementing it</li>
+                        <li><strong>Not unregulated</strong> - it operates within existing frameworks</li>
+                        <li><strong>Not exclusively for large institutions</strong> - scalable for rural needs</li>
+                        <li><strong>Not a complete replacement</strong> for existing systems</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content-row">
+                <div class="content-box">
+                    <h3><i class="fas fa-cubes"></i> Tokenizable Assets for Rural Institutions</h3>
+                    <div class="diagram-horizontal" style="margin-top: 15px; justify-content: flex-start;">
+                        <div class="diagram-item" style="width: 130px; height: 130px;" data-popup="asset-tokens">
+                            <i class="fas fa-landmark"></i>
+                            <span>Assets</span>
+                        </div>
+                        <div class="diagram-item" style="width: 130px; height: 130px;" data-popup="receivable-tokens">
+                            <i class="fas fa-file-invoice"></i>
+                            <span>Receivables</span>
+                        </div>
+                        <div class="diagram-item" style="width: 130px; height: 130px;" data-popup="deposit-tokens">
+                            <i class="fas fa-piggy-bank"></i>
+                            <span>Deposits</span>
+                        </div>
+                        <div class="diagram-item" style="width: 130px; height: 130px;" data-popup="incentive-tokens">
+                            <i class="fas fa-award"></i>
+                            <span>Incentives</span>
+                        </div>
+                        <div class="diagram-item" style="width: 130px; height: 130px;" data-popup="claim-tokens">
+                            <i class="fas fa-handshake"></i>
+                            <span>Claims</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Use Cases Section -->
+        <div class="section" id="use-cases">
+            <div class="section-header">
+                <h2>Use-Cases for Rural Banks & Electric Cooperatives</h2>
+                <p>Practical applications that deliver immediate operational improvements.</p>
+            </div>
+            
+            <div class="use-case-map">
+                <div class="use-case-card" data-popup="reconciliation">
+                    <h4>Faster Reconciliation & Transparency</h4>
+                    <p>Automated matching of transactions across multiple systems with immutable audit trails.</p>
+                </div>
+                
+                <div class="use-case-card" data-popup="audit-trail">
+                    <h4>Audit Trail Strengthening</h4>
+                    <p>Blockchain-based immutable records for all transactions and operational changes.</p>
+                </div>
+                
+                <div class="use-case-card" data-popup="governance">
+                    <h4>Governance Reporting</h4>
+                    <p>Automated generation of regulatory and governance reports from verified data.</p>
+                </div>
+                
+                <div class="use-case-card" data-popup="member-service">
+                    <h4>Better Member/Customer Servicing</h4>
+                    <p>AI-powered support systems and faster dispute resolution mechanisms.</p>
+                </div>
+                
+                <div class="use-case-card" data-popup="compliance-monitoring">
+                    <h4>Compliance Monitoring</h4>
+                    <p>Real-time monitoring of transactions against regulatory requirements.</p>
+                </div>
+                
+                <div class="use-case-card" data-popup="documentation">
+                    <h4>Documentation Readiness</h4>
+                    <p>Automated organization and verification of compliance documentation.</p>
+                </div>
+            </div>
+            
+            <div class="diagram-container">
+                <div class="diagram-title">Implementation Roadmap</div>
+                <div class="diagram-horizontal">
+                    <div class="diagram-item" style="background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);" data-popup="phase1">
+                        <i class="fas fa-search"></i>
+                        <span>Phase 1: Assessment</span>
+                    </div>
+                    <div class="diagram-connector"></div>
+                    <div class="diagram-item" style="background: linear-gradient(135deg, #68d391 0%, #38a169 100%);" data-popup="phase2">
+                        <i class="fas fa-cog"></i>
+                        <span>Phase 2: Pilot</span>
+                    </div>
+                    <div class="diagram-connector"></div>
+                    <div class="diagram-item" style="background: linear-gradient(135deg, #4fd1c7 0%, #319795 100%);" data-popup="phase3">
+                        <i class="fas fa-expand"></i>
+                        <span>Phase 3: Scale</span>
+                    </div>
+                    <div class="diagram-connector"></div>
+                    <div class="diagram-item" style="background: linear-gradient(135deg, #d6bcfa 0%, #9f7aea 100%);" data-popup="phase4">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>Phase 4: Optimize</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Risk Framework Section -->
+        <div class="section" id="risk-frame">
+            <div class="section-header">
+                <h2>Risk Framework</h2>
+                <p>Managing risks while implementing AI and tokenization solutions.</p>
+            </div>
+            
+            <div class="risk-checklist">
+                <div class="risk-item">
+                    <div class="risk-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="risk-details">
+                        <h4>Consumer Protection</h4>
+                        <p>Ensuring transparency, fair treatment, and data rights for customers and members. Implementing clear disclosure mechanisms and grievance redressal systems.</p>
+                    </div>
+                </div>
+                
+                <div class="risk-item">
+                    <div class="risk-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="risk-details">
+                        <h4>Cybersecurity</h4>
+                        <p>Implementing multi-layered security protocols, encryption standards, and continuous monitoring systems to protect against digital threats and breaches.</p>
+                    </div>
+                </div>
+                
+                <div class="risk-item">
+                    <div class="risk-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="risk-details">
+                        <h4>Data Privacy</h4>
+                        <p>Complying with data protection regulations, implementing privacy-by-design principles, and ensuring customer consent mechanisms for data usage.</p>
+                    </div>
+                </div>
+                
+                <div class="risk-item">
+                    <div class="risk-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <div class="risk-details">
+                        <h4>Regulatory Readiness</h4>
+                        <p>Maintaining compliance with evolving financial regulations, implementing audit trails, and ensuring systems can adapt to regulatory changes.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-box">
+                <h3><i class="fas fa-clipboard-check"></i> Control Measures</h3>
+                <ul>
+                    <li>Regular security audits and penetration testing</li>
+                    <li>Multi-signature authorization for critical operations</li>
+                    <li>Data minimization and anonymization techniques</li>
+                    <li>Regulatory sandbox testing before full implementation</li>
+                    <li>Continuous staff training on new technologies and risks</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Deliverables Section -->
+        <div class="section" id="deliverables">
+            <div class="section-header">
+                <h2>Module 2 Deliverables</h2>
+                <p>Actionable outputs to guide implementation of AI and tokenization initiatives.</p>
+            </div>
+            
+            <div class="content-row">
+                <div class="content-box">
+                    <h3><i class="fas fa-map"></i> Use-Case Map</h3>
+                    <p><strong>For Rural Banks:</strong></p>
+                    <ul>
+                        <li>AI-powered credit assessment for agricultural loans</li>
+                        <li>Tokenized savings certificates with automated interest</li>
+                        <li>Smart contract-based loan disbursement and collection</li>
+                        <li>Automated regulatory reporting to BSP</li>
+                    </ul>
+                    
+                    <p><strong>For Electric Cooperatives:</strong></p>
+                    <ul>
+                        <li>Tokenized energy credits for prepaid electricity</li>
+                        <li>AI-based demand forecasting and outage prediction</li>
+                        <li>Blockchain-based meter reading verification</li>
+                        <li>Automated billing and collection reconciliation</li>
+                    </ul>
+                </div>
+                
+                <div class="content-box">
+                    <h3><i class="fas fa-clipboard-list"></i> Risk/Control Checklist</h3>
+                    <ul>
+                        <li>Data privacy impact assessment template</li>
+                        <li>Cybersecurity controls matrix</li>
+                        <li>Regulatory compliance checklist</li>
+                        <li>Vendor risk assessment framework</li>
+                        <li>Incident response plan template</li>
+                        <li>Business continuity requirements</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content-box">
+                <h3><i class="fas fa-rocket"></i> "First Pilot" Implementation Guide</h3>
+                <div class="diagram-horizontal" style="margin-top: 15px; justify-content: flex-start;">
+                    <div class="diagram-item" style="background: linear-gradient(135deg, #f6e05e 0%, #d69e2e 100%);" data-popup="step1">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Step 1: Select Pilot</span>
+                    </div>
+                    <div class="diagram-connector"></div>
+                    <div class="diagram-item" style="background: linear-gradient(135deg, #68d391 0%, #38a169 100%);" data-popup="step2">
+                        <i class="fas fa-cogs"></i>
+                        <span>Step 2: Configure</span>
+                    </div>
+                    <div class="diagram-connector"></div>
+                    <div class="diagram-item" style="background: linear-gradient(135deg, #4fd1c7 0%, #319795 100%);" data-popup="step3">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Step 3: Launch</span>
+                    </div>
+                    <div class="diagram-connector"></div>
+                    <div class="diagram-item" style="background: linear-gradient(135deg, #d6bcfa 0%, #9f7aea 100%);" data-popup="step4">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Step 4: Measure</span>
+                    </div>
+                    <div class="diagram-connector"></div>
+                    <div class="diagram-item" style="background: linear-gradient(135deg, #fc8181 0%, #e53e3e 100%);" data-popup="step5">
+                        <i class="fas fa-expand"></i>
+                        <span>Step 5: Scale</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 25px;">
+                    <h4>Recommended First Pilots:</h4>
+                    <ul>
+                        <li><strong>Rural Banks:</strong> AI-assisted agricultural loan processing with tokenized repayment schedules</li>
+                        <li><strong>Electric Cooperatives:</strong> Tokenized prepaid electricity with AI-powered consumption alerts</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Popup Overlay -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-content">
+            <button class="popup-close" id="popupClose">&times;</button>
+            <div class="popup-title" id="popupTitle">Popup Title</div>
+            <div class="popup-body" id="popupBody">
+                Popup content will appear here.
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section');
+            const navToggle = document.getElementById('navToggle');
+            const navPanel = document.getElementById('navPanel');
+            const popupOverlay = document.getElementById('popupOverlay');
+            const popupClose = document.getElementById('popupClose');
+            const popupTitle = document.getElementById('popupTitle');
+            const popupBody = document.getElementById('popupBody');
+            
+            // Navigation click handler
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and sections
+                    navLinks.forEach(item => item.classList.remove('active'));
+                    sections.forEach(section => section.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    const target = this.getAttribute('data-target');
+                    document.getElementById(target).classList.add('active');
+                    
+                    // Close navigation panel on mobile after selection
+                    if (window.innerWidth <= 1024) {
+                        navPanel.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Navigation toggle for mobile
+            navToggle.addEventListener('click', function() {
+                navPanel.classList.toggle('active');
+            });
+            
+            // Close popup when clicking close button
+            popupClose.addEventListener('click', function() {
+                popupOverlay.style.display = 'none';
+            });
+            
+            // Close popup when clicking outside content
+            popupOverlay.addEventListener('click', function(e) {
+                if (e.target === popupOverlay) {
+                    popupOverlay.style.display = 'none';
+                }
+            });
+            
+            // Diagram item click handlers
+            const diagramItems = document.querySelectorAll('.diagram-item, .use-case-card');
+            diagramItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const popupType = this.getAttribute('data-popup');
+                    showPopup(popupType);
+                });
+            });
+            
+            // Popup content definitions
+            function showPopup(type) {
+                const popupData = {
+                    'legacy': {
+                        title: 'Legacy Systems',
+                        body: '<p>Traditional paper-based or basic digital systems with manual processes, limited interoperability, and siloed data.</p><ul><li>Manual reconciliation processes</li><li>Paper-based record keeping</li><li>Limited data analytics capabilities</li><li>High operational costs</li></ul>'
+                    },
+                    'digitization': {
+                        title: 'Digitization',
+                        body: '<p>Converting manual processes to digital formats, creating electronic records, and enabling basic data processing.</p><ul><li>Digital record keeping</li><li>Electronic transactions</li><li>Basic data storage and retrieval</li><li>Reduced manual errors</li></ul>'
+                    },
+                    'automation': {
+                        title: 'Automation',
+                        body: '<p>Implementing rule-based systems to automate repetitive tasks, reducing manual intervention and increasing efficiency.</p><ul><li>Automated transaction processing</li><li>Scheduled reporting</li><li>Workflow automation</li><li>Reduced operational costs</li></ul>'
+                    },
+                    'ai-integration': {
+                        title: 'AI Integration',
+                        body: '<p>Incorporating intelligent systems that learn from data, make predictions, and adapt to changing patterns without explicit programming.</p><ul><li>Predictive analytics</li><li>Natural language processing</li><li>Anomaly detection</li><li>Personalized services</li></ul>'
+                    },
+                    'tokenization': {
+                        title: 'Tokenization',
+                        body: '<p>Creating digital tokens on blockchain representing real-world assets, enabling programmable, transparent, and efficient asset management.</p><ul><li>Digital asset representation</li><li>Immutable transaction records</li><li>Programmable asset behavior</li><li>Enhanced transparency and trust</li></ul>'
+                    },
+                    'data-layer': {
+                        title: 'Data Layer',
+                        body: '<p>Foundational data infrastructure including collection, storage, and management of structured and unstructured data from various sources.</p><ul><li>Customer transaction data</li><li>Operational logs</li><li>External data sources</li><li>Historical records</li></ul>'
+                    },
+                    'ai-models': {
+                        title: 'AI Models',
+                        body: '<p>Machine learning algorithms trained on historical data to perform specific tasks like credit scoring, fraud detection, or customer segmentation.</p><ul><li>Credit risk assessment models</li><li>Fraud detection algorithms</li><li>Customer behavior prediction</li><li>Natural language processing</li></ul>'
+                    },
+                    'integration': {
+                        title: 'Integration Layer',
+                        body: '<p>APIs and middleware that connect AI systems with existing core banking systems, payment gateways, and regulatory reporting tools.</p><ul><li>API-based communication</li><li>Real-time data exchange</li><li>Legacy system connectors</li><li>Third-party integrations</li></ul>'
+                    },
+                    'compliance': {
+                        title: 'Compliance Layer',
+                        body: '<p>Regulatory controls and monitoring systems ensuring AI decisions and processes comply with financial regulations and ethical standards.</p><ul><li>Explainable AI for audit trails</li><li>Bias detection and mitigation</li><li>Regulatory rule enforcement</li><li>Privacy protection mechanisms</li></ul>'
+                    },
+                    'user-interface': {
+                        title: 'User Interface',
+                        body: '<p>Dashboards and interfaces presenting AI insights to staff and customers in understandable formats, enabling informed decision-making.</p><ul><li>Manager dashboards</li><li>Customer-facing applications</li><li>Real-time alerts and notifications</li><li>Interactive reporting tools</li></ul>'
+                    },
+                    'asset-tokens': {
+                        title: 'Asset Tokens',
+                        body: '<p>Digital representation of physical or financial assets like equipment, property, or investments that can be fractionalized and traded on digital platforms.</p><ul><li>Fractional ownership possibilities</li><li>Increased liquidity for illiquid assets</li><li>Transparent ownership records</li><li>Automated dividend distributions</li></ul>'
+                    },
+                    'receivable-tokens': {
+                        title: 'Receivable Tokens',
+                        body: '<p>Tokenized invoices or future cash flows that can be used as collateral, sold to investors, or managed through smart contracts.</p><ul><li>Improved cash flow management</li><li>Alternative financing options</li><li>Automated collection processes</li><li>Reduced payment delays</li></ul>'
+                    },
+                    'deposit-tokens': {
+                        title: 'Deposit Tokens',
+                        body: '<p>Digital representations of deposits with programmable features like automated interest calculation, spending restrictions, or loyalty rewards.</p><ul><li>Programmable savings products</li><li>Automated interest calculations</li><li>Spending controls and limits</li><li>Integration with payment systems</li></ul>'
+                    },
+                    'incentive-tokens': {
+                        title: 'Incentive Tokens',
+                        body: '<p>Digital tokens used to reward desired behaviors like timely loan repayments, energy conservation, or community participation.</p><ul><li>Behavior-based rewards</li><li>Loyalty programs</li><li>Community engagement incentives</li><li>Gamification of positive behaviors</li></ul>'
+                    },
+                    'claim-tokens': {
+                        title: 'Claim Tokens',
+                        body: '<p>Digital representation of insurance claims, warranty claims, or other entitlements that can be automatically verified and processed.</p><ul><li>Automated claim verification</li><li>Faster claim processing</li><li>Reduced fraudulent claims</li><li>Transparent claim status tracking</li></ul>'
+                    },
+                    'reconciliation': {
+                        title: 'Faster Reconciliation & Transparency',
+                        body: '<p>Using AI to automatically match transactions across multiple systems and blockchain to provide immutable audit trails, reducing reconciliation time from days to minutes.</p><ul><li>Automated transaction matching</li><li>Real-time discrepancy detection</li><li>Immutable audit trails on blockchain</li><li>Transparent transaction histories</li></ul>'
+                    },
+                    'audit-trail': {
+                        title: 'Audit Trail Strengthening',
+                        body: '<p>Blockchain-based records that cannot be altered, providing regulators and auditors with complete, verifiable transaction histories.</p><ul><li>Immutable record keeping</li><li>Time-stamped transaction logs</li><li>Automated audit report generation</li><li>Regulator access portals</li></ul>'
+                    },
+                    'governance': {
+                        title: 'Governance Reporting',
+                        body: '<p>Automated generation of compliance reports for regulators and governance bodies using verified data from blockchain and AI-processed information.</p><ul><li>Automated report generation</li><li>Real-time compliance monitoring</li><li>Board dashboard with key metrics</li><li>Regulatory change adaptation</li></ul>'
+                    },
+                    'member-service': {
+                        title: 'Better Member/Customer Servicing',
+                        body: '<p>AI-powered chatbots for instant query resolution, predictive service recommendations, and streamlined dispute resolution processes.</p><ul><li>24/7 AI customer support</li><li>Personalized product recommendations</li><li>Automated dispute resolution</li><li>Predictive service needs detection</li></ul>'
+                    },
+                    'compliance-monitoring': {
+                        title: 'Compliance Monitoring',
+                        body: '<p>Continuous monitoring of transactions and operations against regulatory requirements with real-time alerts for potential violations.</p><ul><li>Real-time transaction screening</li><li>Automated suspicious activity reporting</li><li>Regulatory threshold monitoring</li><li>Compliance dashboard for management</li></ul>'
+                    },
+                    'documentation': {
+                        title: 'Documentation Readiness',
+                        body: '<p>AI systems that automatically organize, verify, and maintain compliance documentation, ensuring readiness for audits and inspections.</p><ul><li>Automated document classification</li><li>Expiry date monitoring for licenses</li><li>Document completeness verification</li><li>Digital audit trail of document changes</li></ul>'
+                    },
+                    'phase1': {
+                        title: 'Phase 1: Assessment',
+                        body: '<p>Evaluate current systems, identify pain points, and prioritize use cases based on impact and feasibility.</p><ul><li>Current state analysis</li><li>Stakeholder interviews</li><li>Regulatory requirement mapping</li><li>Technology readiness assessment</li></ul>'
+                    },
+                    'phase2': {
+                        title: 'Phase 2: Pilot',
+                        body: '<p>Implement a limited-scope pilot project to test technology, processes, and user acceptance before full deployment.</p><ul><li>Select pilot use case</li><li>Configure minimal viable product</li><li>Train staff and users</li><li>Establish success metrics</li></ul>'
+                    },
+                    'phase3': {
+                        title: 'Phase 3: Scale',
+                        body: '<p>Expand successful pilots to broader implementation across the organization, integrating with existing systems and processes.</p><ul><li>Infrastructure scaling</li><li>Staff training programs</li><li>Process integration</li><li>Performance monitoring</li></ul>'
+                    },
+                    'phase4': {
+                        title: 'Phase 4: Optimize',
+                        body: '<p>Continuously improve systems based on user feedback, performance data, and evolving business needs.</p><ul><li>Performance analytics</li><li>User feedback collection</li><li>System optimization</li><li>New feature development</li></ul>'
+                    },
+                    'step1': {
+                        title: 'Step 1: Select Pilot',
+                        body: '<p>Choose a specific, manageable use case with clear success metrics and stakeholder support.</p><ul><li>Agricultural loan processing for rural banks</li><li>Prepaid electricity tokenization for ECs</li><li>Define success metrics (time reduction, cost savings)</li><li>Secure stakeholder buy-in</li></ul>'
+                    },
+                    'step2': {
+                        title: 'Step 2: Configure',
+                        body: '<p>Set up the technology infrastructure, configure AI models or tokenization protocols, and integrate with existing systems.</p><ul><li>Technology infrastructure setup</li><li>AI model training or token design</li><li>Integration with core systems</li><li>Security and compliance checks</li></ul>'
+                    },
+                    'step3': {
+                        title: 'Step 3: Launch',
+                        body: '<p>Deploy the pilot to a limited user group, provide training and support, and begin collecting performance data.</p><ul><li>Limited user group deployment</li><li>Staff and user training</li><li>Support system establishment</li><li>Initial performance monitoring</li></ul>'
+                    },
+                    'step4': {
+                        title: 'Step 4: Measure',
+                        body: '<p>Collect and analyze data on pilot performance against success metrics, user feedback, and operational impact.</p><ul><li>Performance metric tracking</li><li>User feedback collection</li><li>Cost-benefit analysis</li><li>Issue identification and resolution</li></ul>'
+                    },
+                    'step5': {
+                        title: 'Step 5: Scale',
+                        body: '<p>Based on pilot success, plan and execute broader implementation across the organization with necessary adjustments.</p><ul><li>Expansion planning</li><li>Infrastructure scaling</li><li>Organization-wide training</li><li>Full integration with operations</li></ul>'
+                    }
+                };
+                
+                if (popupData[type]) {
+                    popupTitle.innerHTML = popupData[type].title;
+                    popupBody.innerHTML = popupData[type].body;
+                    popupOverlay.style.display = 'flex';
+                }
+            }
+            
+            // Close navigation panel when clicking on content panel on mobile
+            document.getElementById('contentPanel').addEventListener('click', function() {
+                if (window.innerWidth <= 1024 && navPanel.classList.contains('active')) {
+                    navPanel.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
